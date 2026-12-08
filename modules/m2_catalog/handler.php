@@ -22,14 +22,12 @@ switch (true) {
         $sql  = 'SELECT id, category_id, name, price, stock FROM products WHERE 1=1';
         $args = [];
 
-        // Optional category filter (must be a positive int per contract)
         $catId = param_id($_GET['category_id'] ?? null);
         if ($catId !== null) {
             $sql   .= ' AND category_id = ?';
             $args[] = $catId;
         }
 
-        // Optional name search
         $q = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
         if ($q !== '') {
             $sql   .= ' AND name LIKE ?';
